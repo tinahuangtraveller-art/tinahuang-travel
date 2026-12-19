@@ -11,10 +11,13 @@ const AFFILIATES_DIR = "src/content/affiliates";
 const ARTICLES_DIR = "src/content/articles";
 const AFFILIATE_RE = /\{%\s*Affiliate\s+slug="([^"]+)"\s*\/%\}/g;
 
+// Astro 5 glob loader lowercases entry IDs, so comparison must also
+// lowercase both sides — otherwise a filename with uppercase KIX looks
+// valid to this check but fails at runtime (getEntry returns null).
 const validSlugs = new Set(
   readdirSync(AFFILIATES_DIR)
     .filter((f) => f.endsWith(".yaml"))
-    .map((f) => f.slice(0, -".yaml".length)),
+    .map((f) => f.slice(0, -".yaml".length).toLowerCase()),
 );
 
 const broken = [];
@@ -23,7 +26,7 @@ for (const file of readdirSync(ARTICLES_DIR).filter((f) => f.endsWith(".mdoc")))
   const lines = readFileSync(path, "utf8").split("\n");
   for (let i = 0; i < lines.length; i++) {
     for (const m of lines[i].matchAll(AFFILIATE_RE)) {
-      if (!validSlugs.has(m[1])) {
+      if (!validSlugs.has(m[1].toLowerCase())) {
         broken.push({ file, line: i + 1, slug: m[1] });
       }
     }
