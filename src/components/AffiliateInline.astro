@@ -6,7 +6,10 @@ interface Props {
 }
 
 const { slug } = Astro.props;
-const entry = await getEntry("affiliates", slug);
+// Astro 5 glob loader lowercases entry IDs — look up accordingly so a
+// Markdoc slug with mixed case still resolves instead of falling back
+// to the pending UI.
+const entry = await getEntry("affiliates", slug.toLowerCase());
 const data = entry?.data;
 const title = data?.title ?? slug;
 ---
