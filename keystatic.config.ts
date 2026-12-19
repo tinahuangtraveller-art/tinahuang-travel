@@ -266,17 +266,6 @@ export default config({
           }
         ),
 
-        affiliates: fields.array(
-          fields.relationship({
-            label: "聯盟商品",
-            collection: "affiliates",
-          }),
-          {
-            label: "聯盟商品",
-            itemLabel: (p) => p.value ?? "（未選）",
-          }
-        ),
-
         stay: fields.conditional(
           fields.checkbox({ label: "是住宿文章 (stay)" }),
           {
@@ -380,10 +369,11 @@ export default config({
             }),
             Affiliate: inline({
               label: "聯盟商品連結",
-              description: "插入聯盟商品 slug，會自動 render 成樣式化的連結",
+              description: "從下拉選擇聯盟商品，會自動 render 成樣式化的 CTA 連結",
               schema: {
-                slug: fields.text({
-                  label: "商品 slug",
+                slug: fields.relationship({
+                  label: "聯盟商品",
+                  collection: "affiliates",
                   validation: { isRequired: true },
                 }),
               },

@@ -51,8 +51,6 @@ const articles = defineCollection({
       )
       .default([]),
 
-    affiliates: z.array(z.string()).default([]),
-
     stay: z
       .object({
         discriminant: z.boolean(),
