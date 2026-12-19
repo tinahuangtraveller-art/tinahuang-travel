@@ -3,13 +3,20 @@ import { getThemesForArticle } from "./themes";
 
 export type ArticleEntry = CollectionEntry<"articles">;
 
-// For listings: hide both drafts (未完成) and unpublished (已下架)
-export const isListed = ({ data }: ArticleEntry) =>
-  !data.draft && !data.unpublished;
+// Expired deal = article is effectively dead. Treated like unpublished:
+// hidden from every listing AND the article URL 404s.
+export const isDealExpired = ({ data }: ArticleEntry) => {
+  const v = data.deal?.discriminant ? data.deal.value?.validUntil : undefined;
+  return !!v && v.getTime() < Date.now();
+};
 
-// For direct URL access: allow drafts (so preview works) but 404 the unpublished
-export const isPubliclyAccessible = ({ data }: ArticleEntry) =>
-  !data.unpublished;
+// For listings: hide drafts (未完成), unpublished (已下架), expired deals
+export const isListed = (entry: ArticleEntry) =>
+  !entry.data.draft && !entry.data.unpublished && !isDealExpired(entry);
+
+// For direct URL access: allow drafts (preview works), 404 unpublished + expired deals
+export const isPubliclyAccessible = (entry: ArticleEntry) =>
+  !entry.data.unpublished && !isDealExpired(entry);
 
 // Back-compat alias used by older callers
 export const isPublished = isListed;

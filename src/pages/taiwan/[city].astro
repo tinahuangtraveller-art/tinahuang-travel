@@ -10,7 +10,7 @@ import {
   groupByCity,
 } from "../../lib/articles";
 import { getThemesWithCounts } from "../../lib/themes";
-import { stays } from "../../data/stays";
+import { getStays } from "../../data/stays";
 
 export async function getStaticPaths() {
   const articles = await getArticlesByCountry("taiwan");
@@ -23,7 +23,7 @@ export async function getStaticPaths() {
 }
 
 const { city, articles } = Astro.props;
-const cityStays = stays.filter(
+const cityStays = (await getStays()).filter(
   (s) => s.country === "taiwan" && s.city === city
 );
 const cityThemes = getThemesWithCounts(articles).filter((t) => t.count > 0);

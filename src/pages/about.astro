@@ -5,11 +5,11 @@ import Icons from "../components/icons/Icons.astro";
 import BrushUnderline from "../components/decorations/BrushUnderline.astro";
 import { site } from "../data/site";
 import { getAllArticles } from "../lib/articles";
-import { stays } from "../data/stays";
+import { getStays } from "../data/stays";
 
 const articles = await getAllArticles();
 const articleCount = articles.length;
-const stayCount = stays.length;
+const stayCount = (await getStays()).length;
 ---
 
 <Layout

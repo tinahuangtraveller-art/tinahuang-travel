@@ -8,12 +8,12 @@ import {
   slugOf,
   groupByCity,
 } from "../../lib/articles";
-import { stays } from "../../data/stays";
+import { getStays } from "../../data/stays";
 
 const articles = await getArticlesByCountry("japan");
 const byCity = groupByCity(articles);
 const cities = Array.from(byCity.keys()).filter((c) => c !== "其他");
-const japanStays = stays.filter((s) => s.country === "japan");
+const japanStays = (await getStays()).filter((s) => s.country === "japan");
 ---
 
 <Layout title="日本旅遊攻略" description="黃踢那實際走過的日本城市、景點、住宿與交通整理。">

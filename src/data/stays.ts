@@ -1,10 +1,13 @@
+import { getCollection } from "astro:content";
+import { isListed, slugOf } from "../lib/articles";
+
 export type Deal = {
   active: boolean;
   label: string;
   discount: string;
   code?: string;
-  validUntil: string;
-  bookingUrl: string;
+  validUntil?: string;
+  bookingUrl?: string;
 };
 
 export type Stay = {
@@ -13,7 +16,7 @@ export type Stay = {
   location: string;
   country: "japan" | "taiwan";
   city: string;
-  checkInDate: string;
+  checkInDate?: string;
   cover?: string;
   summary: string;
   status: "experienced" | "sponsored";
@@ -21,47 +24,56 @@ export type Stay = {
   deal?: Deal;
 };
 
-export const stays: Stay[] = [
-  {
-    slug: "miaoli-dahu-four-season",
-    name: "四季山宿",
-    location: "苗栗 · 大湖",
-    country: "taiwan",
-    city: "苗栗",
-    checkInDate: "2026-03",
-    cover: "/images/miaoli-dahu-four-season/dscf5816.webp",
-    summary: "6–30 人包棟、山景遼闊，一樓有親子房與寵物房。回來最想念那片山景。",
-    status: "sponsored",
-    articleUrl: "/articles/miaoli-dahu-four-season",
-    deal: {
-      active: true,
-      label: "粉絲專屬",
-      discount: "現省 30%",
-      code: "TINA168",
-      validUntil: "2026-12-31",
-      bookingUrl: "https://booking.lakeze.com/season",
-    },
-  },
-  {
-    slug: "yilan-villa-conch",
-    name: "村卻國際溫泉酒店",
-    location: "宜蘭 · 羅東",
-    country: "taiwan",
-    city: "宜蘭",
-    checkInDate: "2026-10",
-    cover: "/images/yilan-conch-hotspring/image.webp",
-    summary: "18 坪星隅客房房內有雙湯池，不用再跑大眾湯；頂樓可看蘭陽夜景。",
-    status: "sponsored",
-    articleUrl: "/articles/yilan-conch-hotspring",
-    deal: {
-      active: true,
-      label: "粉絲限定升等",
-      discount: "一泊一食 NT$6,400 起",
-      validUntil: "2027-01-31",
-      bookingUrl: "https://tlathena.ec-hotel.net/webhotel-v4/0761/rmProjects/0245/lucky",
-    },
-  },
-];
+const toISODate = (d: Date) => d.toISOString().slice(0, 10);
 
-export const getActiveDeals = () =>
-  stays.filter((s) => s.deal?.active && new Date(s.deal.validUntil) >= new Date());
+export const getStays = async (): Promise<Stay[]> => {
+  const all = await getCollection("articles", isListed);
+
+  return all
+    .filter((a) => a.data.stay?.discriminant === true)
+    .sort((a, b) => +b.data.date - +a.data.date)
+    .map((a) => {
+      const stayVal = a.data.stay?.value ?? undefined;
+      const dealVal = a.data.deal?.discriminant ? a.data.deal.value : undefined;
+
+      const name = stayVal?.shortName?.trim() || a.data.title;
+      const location = [a.data.city, a.data.area].filter(Boolean).join(" · ");
+
+      // Deal shows if active + (code OR bookingUrl). validUntil is optional
+      // because expired deals are already filtered upstream by isListed.
+      const hasActionable = !!(dealVal?.code || dealVal?.bookingUrl);
+      const deal: Deal | undefined =
+        dealVal && dealVal.active && hasActionable
+          ? {
+              active: dealVal.active,
+              label: dealVal.label ?? "粉絲專屬",
+              discount: dealVal.discount ?? "",
+              code: dealVal.code,
+              validUntil: dealVal.validUntil
+                ? toISODate(dealVal.validUntil)
+                : undefined,
+              bookingUrl: dealVal.bookingUrl,
+            }
+          : undefined;
+
+      return {
+        slug: slugOf(a),
+        name,
+        location,
+        country: a.data.country,
+        city: a.data.city ?? "",
+        checkInDate: stayVal?.checkInDate,
+        cover: a.data.cover,
+        summary: a.data.excerpt,
+        status: a.data.status === "sponsored" ? "sponsored" : "experienced",
+        articleUrl: `/articles/${slugOf(a)}`,
+        deal,
+      } satisfies Stay;
+    });
+};
+
+export const getActiveDeals = async (): Promise<Stay[]> => {
+  const stays = await getStays();
+  // Expired deals are already filtered by isListed → surviving deals are active.
+  return stays.filter((s) => s.deal?.active);
+};

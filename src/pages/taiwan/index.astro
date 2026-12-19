@@ -8,12 +8,12 @@ import {
   slugOf,
   groupByCity,
 } from "../../lib/articles";
-import { stays } from "../../data/stays";
+import { getStays } from "../../data/stays";
 
 const articles = await getArticlesByCountry("taiwan");
 const byCity = groupByCity(articles);
 const cities = Array.from(byCity.keys()).filter((c) => c !== "其他");
-const taiwanStays = stays.filter((s) => s.country === "taiwan");
+const taiwanStays = (await getStays()).filter((s) => s.country === "taiwan");
 ---
 
 <Layout title="台灣旅遊攻略" description="黃踢那在台灣各地的旅宿、景點與日常旅行紀錄。">

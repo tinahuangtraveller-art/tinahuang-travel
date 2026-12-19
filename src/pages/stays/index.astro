@@ -2,9 +2,10 @@
 export const prerender = true;
 import Layout from "../../layouts/Layout.astro";
 import StayCard from "../../components/StayCard.astro";
-import { stays, getActiveDeals } from "../../data/stays";
+import { getStays, getActiveDeals } from "../../data/stays";
 
-const activeDeals = getActiveDeals();
+const stays = await getStays();
+const activeDeals = await getActiveDeals();
 const japanStays = stays.filter((s) => s.country === "japan");
 const taiwanStays = stays.filter((s) => s.country === "taiwan");
 ---

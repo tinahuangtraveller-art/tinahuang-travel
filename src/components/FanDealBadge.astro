@@ -11,22 +11,23 @@ const { deal, size = "md" } = Astro.props;
 const padding = size === "sm" ? "px-2.5 py-1" : "px-3 py-1.5";
 const text = size === "sm" ? "text-[11px]" : "text-xs";
 
-const until = new Date(deal.validUntil);
+const until = deal.validUntil ? new Date(deal.validUntil) : null;
 const now = new Date();
-const daysLeft = Math.max(
-  0,
-  Math.ceil((until.getTime() - now.getTime()) / 86400000)
-);
+const daysLeft = until
+  ? Math.max(0, Math.ceil((until.getTime() - now.getTime()) / 86400000))
+  : null;
 const expiresText =
-  daysLeft <= 7
-    ? `剩 ${daysLeft} 天`
-    : until
-        .toLocaleDateString("zh-TW", {
-          year: "numeric",
-          month: "numeric",
-          day: "numeric",
-        })
-        .replace(/\//g, "/");
+  until && daysLeft !== null
+    ? daysLeft <= 7
+      ? `剩 ${daysLeft} 天`
+      : until
+          .toLocaleDateString("zh-TW", {
+            year: "numeric",
+            month: "numeric",
+            day: "numeric",
+          })
+          .replace(/\//g, "/")
+    : null;
 ---
 
 <span
@@ -34,8 +35,14 @@ const expiresText =
 >
   <span aria-hidden="true">🎁</span>
   <span>{deal.label}</span>
-  <span class="text-ink-500">·</span>
-  <span>{deal.discount}</span>
+  {
+    deal.discount && (
+      <>
+        <span class="text-ink-500">·</span>
+        <span>{deal.discount}</span>
+      </>
+    )
+  }
   {
     deal.code && (
       <>
@@ -46,6 +53,10 @@ const expiresText =
       </>
     )
   }
-  <span class="text-ink-500">·</span>
-  <span class="text-ink-500">{daysLeft <= 7 ? "⏳" : ""}{expiresText}</span>
+  {expiresText && (
+    <>
+      <span class="text-ink-500">·</span>
+      <span class="text-ink-500">{daysLeft !== null && daysLeft <= 7 ? "⏳" : ""}{expiresText}</span>
+    </>
+  )}
 </span>

@@ -1,6 +1,6 @@
 ---
 import { site } from "../data/site";
-import { stays, getActiveDeals } from "../data/stays";
+import { getStays, getActiveDeals } from "../data/stays";
 import Icons from "./icons/Icons.astro";
 import FanDealBadge from "./FanDealBadge.astro";
 
@@ -12,6 +12,7 @@ interface Props {
 
 const { country, city, currentArticleSlug } = Astro.props;
 
+const stays = await getStays();
 const relatedStay = stays.find((s) => {
   if (currentArticleSlug && s.articleUrl.endsWith(`/${currentArticleSlug}`)) {
     return false;
@@ -21,7 +22,7 @@ const relatedStay = stays.find((s) => {
   return false;
 });
 
-const activeDealCount = getActiveDeals().length;
+const activeDealCount = (await getActiveDeals()).length;
 ---
 
 {

@@ -11,14 +11,15 @@ import {
   getAllArticles,
   slugOf,
 } from "../lib/articles";
-import { stays, getActiveDeals } from "../data/stays";
+import { getStays, getActiveDeals } from "../data/stays";
 import { site } from "../data/site";
 
 const articles = await getAllArticles();
 const latestArticles = articles
   .filter((a) => a.data.type !== "stay")
   .slice(0, 6);
-const activeDeals = getActiveDeals();
+const stays = await getStays();
+const activeDeals = await getActiveDeals();
 
 const japanCount = articles.filter((a) => a.data.country === "japan").length;
 const taiwanCount = articles.filter((a) => a.data.country === "taiwan").length;

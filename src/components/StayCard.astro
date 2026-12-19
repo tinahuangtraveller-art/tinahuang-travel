@@ -8,8 +8,10 @@ interface Props {
 }
 
 const { stay, layout = "card" } = Astro.props;
-const hasDeal =
-  stay.deal?.active && new Date(stay.deal.validUntil) >= new Date();
+// Expired deals are already filtered upstream (isListed); here we just show
+// whatever survived. bookingUrl may be missing (code-only promos).
+const hasDeal = !!stay.deal?.active;
+const hasBooking = !!stay.deal?.bookingUrl;
 ---
 
 {
@@ -41,7 +43,8 @@ const hasDeal =
         <div>
           <h3 class="text-base font-medium text-brand-brown">{stay.name}</h3>
           <p class="mt-0.5 text-xs text-ink-500">
-            {stay.location} · {stay.checkInDate.replace("-", "/")} 入住
+            {stay.location}
+            {stay.checkInDate && ` · ${stay.checkInDate.replace("-", "/")} 入住`}
           </p>
         </div>
 
@@ -58,7 +61,7 @@ const hasDeal =
           >
             看完整心得 →
           </a>
-          {hasDeal && stay.deal && (
+          {hasDeal && hasBooking && stay.deal?.bookingUrl && (
             <a
               href={stay.deal.bookingUrl}
               target="_blank"
