@@ -8,9 +8,11 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "prebuild": "node scripts/check-affiliate-refs.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
+    "check:affiliates": "node scripts/check-affiliate-refs.mjs",
     "subset-fonts": "node scripts/subset-fonts.mjs",
     "images": "node scripts/process-notion-images.mjs",
     "resolve-coords": "node scripts/resolve-location-coords.mjs",

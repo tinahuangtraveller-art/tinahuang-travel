@@ -99,16 +99,26 @@ export default config({
         title: fields.slug({
           name: {
             label: "商品名稱",
-            description: "顯示在文章 CTA 上，例如：嵯峨野觀光小火車預約",
+            description:
+              "會顯示在文章的聯盟 CTA 連結與後台下拉選單。例：klook 嵯峨野觀光小火車預約",
           },
           slug: {
-            label: "slug（建議：平台-中文名稱）",
+            label: "slug（自動產生，建議別手改）",
             description:
-              "會顯示在文章編輯器的聯盟商品下拉選單裡。建議格式：klook-嵯峨野觀光小火車預約",
+              "從商品名稱自動產生，& + ｜ 空格 ( ) 、 。等符號會換成 -。⚠️ 建立後請勿改名；改名會讓既有文章內的聯盟連結全部斷鏈。",
+            generate: (name) =>
+              name
+                .toLowerCase()
+                .replace(
+                  /[^a-z0-9぀-ゟ゠-ヿ㐀-䶿一-鿿-]+/g,
+                  "-"
+                )
+                .replace(/-+/g, "-")
+                .replace(/^-|-$/g, ""),
           },
         }),
         platform: fields.select({
-          label: "平台",
+          label: "平台（僅後台使用，前台不顯示）",
           options: [
             { label: "Klook", value: "klook" },
             { label: "KKday", value: "kkday" },
