@@ -66,6 +66,27 @@ const footerThemes = getThemesWithCounts(allArticles)
     {isDraft && <meta name="robots" content="noindex,nofollow" />}
 
     <Analytics pageContext={pageContext} bookingUrl={bookingUrl} />
+
+    {/* Travelpayouts Drive — manual install snippet. Must stay inline so
+        Astro/Vite doesn't bundle or defer it. */}
+    <script
+      is:inline
+      nowprocket
+      data-noptimize="1"
+      data-cfasync="false"
+      data-wpfc-render="false"
+      seraph-accel-crit="1"
+      data-no-defer="1"
+      data-cmp-ab="2"
+    >
+      (function () {
+        var script = document.createElement("script");
+        script.async = 1;
+        script.setAttribute("data-cmp-ab", "2");
+        script.src = "https://tp-em.com/NjIwNDY1.js?t=620465";
+        document.head.appendChild(script);
+      })();
+    </script>
   </head>
 
   <body class="bg-brand-cream text-brand-brown">
