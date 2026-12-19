@@ -7,4 +7,5 @@ export const affiliatePlatforms = [
   "trip.com",
   "expedia.com",
   "hotels.com",
+  "tp.media",
 ];

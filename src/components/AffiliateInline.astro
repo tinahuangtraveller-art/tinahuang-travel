@@ -14,7 +14,9 @@ const platformLabel =
     ? "Klook"
     : data?.platform === "kkday"
       ? "KKday"
-      : "合作平台";
+      : data?.platform === "travelpayouts"
+        ? "Travelpayouts"
+        : "合作平台";
 ---
 
 {

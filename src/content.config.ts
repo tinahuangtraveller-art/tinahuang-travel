@@ -93,7 +93,7 @@ const affiliates = defineCollection({
   loader: glob({ pattern: "**/*.yaml", base: "./src/content/affiliates" }),
   schema: z.object({
     title: z.string(),
-    platform: z.enum(["klook", "kkday", "other"]),
+    platform: z.enum(["klook", "kkday", "travelpayouts", "other"]),
     url: z.string().url().optional(),
     note: z.string().optional(),
   }),

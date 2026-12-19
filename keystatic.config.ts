@@ -112,6 +112,7 @@ export default config({
           options: [
             { label: "Klook", value: "klook" },
             { label: "KKday", value: "kkday" },
+            { label: "Travelpayouts", value: "travelpayouts" },
             { label: "其他", value: "other" },
           ],
           defaultValue: "klook",
