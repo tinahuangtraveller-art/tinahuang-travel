@@ -102,9 +102,9 @@ export default config({
             description: "顯示在文章 CTA 上，例如：嵯峨野觀光小火車預約",
           },
           slug: {
-            label: "slug（英文 kebab-case）",
+            label: "slug（建議：平台-中文名稱）",
             description:
-              "文章 affiliates 欄位用這個 slug 引用，例如：klook-sagano-romantic-train",
+              "會顯示在文章編輯器的聯盟商品下拉選單裡。建議格式：klook-嵯峨野觀光小火車預約",
           },
         }),
         platform: fields.select({
