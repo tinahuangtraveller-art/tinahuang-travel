@@ -9,14 +9,6 @@ const { slug } = Astro.props;
 const entry = await getEntry("affiliates", slug);
 const data = entry?.data;
 const title = data?.title ?? slug;
-const platformLabel =
-  data?.platform === "klook"
-    ? "Klook"
-    : data?.platform === "kkday"
-      ? "KKday"
-      : data?.platform === "travelpayouts"
-        ? "Travelpayouts"
-        : "合作平台";
 ---
 
 {
@@ -32,7 +24,7 @@ const platformLabel =
     >
       <span aria-hidden="true">🎟️</span>
       <span class="affiliate-cta__title">{title}</span>
-      <span class="affiliate-cta__platform">{platformLabel} ↗</span>
+      <span class="affiliate-cta__external" aria-hidden="true">↗</span>
     </a>
   ) : (
     <span class="affiliate-pending" data-affiliate={slug}>

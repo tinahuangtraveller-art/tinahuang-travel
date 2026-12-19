@@ -375,8 +375,8 @@ body {
   transform: translateY(-1px);
 }
 
-.prose .affiliate-cta__platform {
-  font-size: 0.85em;
+.prose .affiliate-cta__external {
+  font-size: 0.9em;
   opacity: 0.85;
   font-weight: 500;
 }
