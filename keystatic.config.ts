@@ -266,10 +266,16 @@ export default config({
           }
         ),
 
-        affiliates: fields.array(fields.text({ label: "聯盟 slug" }), {
-          label: "聯盟商品 slug",
-          itemLabel: (p) => p.value,
-        }),
+        affiliates: fields.array(
+          fields.relationship({
+            label: "聯盟商品",
+            collection: "affiliates",
+          }),
+          {
+            label: "聯盟商品",
+            itemLabel: (p) => p.value ?? "（未選）",
+          }
+        ),
 
         stay: fields.conditional(
           fields.checkbox({ label: "是住宿文章 (stay)" }),
