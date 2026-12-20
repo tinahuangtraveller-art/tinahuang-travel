@@ -146,6 +146,26 @@ async function main() {
   console.log(
     `\nPromo og:image: ${fetched} fetched, ${skipped} cached, ${failed} failed.`
   );
+
+  // Surface which promos will render as emoji/text so she can decide
+  // whether to upload a real image via Keystatic. Not a build failure —
+  // emoji mode is a legit fallback, this is just a nudge.
+  const missing = promos.filter(({ slug, data }) => {
+    if (data?.active === false) return false;
+    if (data?.image) return false;
+    return !manifest[slug]?.path;
+  });
+  if (missing.length > 0) {
+    console.log(
+      `\nℹ️  ${missing.length} 張促銷卡沒有圖片，會 render 成 emoji / 文字模式：`
+    );
+    for (const { slug, data } of missing) {
+      const mode = data?.emoji ? "emoji" : "text";
+      console.log(
+        `   · ${slug} (${mode}) — 進 Keystatic「側欄 / Mobile 推薦」上傳商品圖可改善轉換`
+      );
+    }
+  }
 }
 
 main().catch((err) => {

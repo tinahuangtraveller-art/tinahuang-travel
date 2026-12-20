@@ -50,8 +50,8 @@ const compact = placement === "sidebar" || placement === "mobile_inline";
 
   {
     promo.renderMode === "emoji" && (
-      <div class="relative flex aspect-[4/3] items-center justify-center bg-paper-soft">
-        <span class="text-6xl" aria-hidden="true">
+      <div class="promo-emoji-bg relative flex aspect-[4/3] items-center justify-center">
+        <span class="text-7xl drop-shadow-sm" aria-hidden="true">
           {promo.emoji}
         </span>
         <span class="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-brand-cream/95 px-2.5 py-1 text-[11px] font-medium text-brand-brown shadow-sm">
@@ -89,3 +89,17 @@ const compact = placement === "sidebar" || placement === "mobile_inline";
     </p>
   </div>
 </a>
+
+<style>
+  /* Soft diagonal cream gradient so the emoji-only card isn't a flat beige
+     block. Keeps brand palette, just gives the eye something to catch. */
+  .promo-emoji-bg {
+    background:
+      radial-gradient(
+        circle at 30% 20%,
+        rgba(242, 171, 71, 0.18),
+        transparent 55%
+      ),
+      linear-gradient(135deg, #fff8f0 0%, #fbeedc 100%);
+  }
+</style>
