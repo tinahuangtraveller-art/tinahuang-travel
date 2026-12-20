@@ -8,11 +8,12 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "prebuild": "node scripts/check-affiliate-refs.mjs",
+    "prebuild": "node scripts/check-affiliate-refs.mjs && node scripts/fetch-promo-ogimages.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
     "check:affiliates": "node scripts/check-affiliate-refs.mjs",
+    "promo:fetch": "node scripts/fetch-promo-ogimages.mjs",
     "subset-fonts": "node scripts/subset-fonts.mjs",
     "images": "node scripts/process-notion-images.mjs",
     "resolve-coords": "node scripts/resolve-location-coords.mjs",

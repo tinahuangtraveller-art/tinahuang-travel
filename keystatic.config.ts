@@ -89,6 +89,106 @@ export default config({
   },
 
   collections: {
+    sidebarPromos: collection({
+      label: "側欄 / Mobile 推薦",
+      slugField: "title",
+      path: "src/content/sidebar-promos/*",
+      format: { data: "yaml" },
+      columns: ["title", "platform", "category"],
+      schema: {
+        title: fields.slug({
+          name: {
+            label: "商品名稱",
+            description:
+              "會顯示在側欄推薦卡與 /travel-gear 清單。例：Osprey 32L 旅行袋",
+          },
+          slug: {
+            label: "slug（自動產生）",
+            generate: (name) =>
+              name
+                .toLowerCase()
+                .replace(/[^a-z0-9ぁ-ゟ゠-ヿ㐀-䶿一-鿿-]+/g, "-")
+                .replace(/-+/g, "-")
+                .replace(/^-|-$/g, ""),
+          },
+        }),
+        platform: fields.select({
+          label: "平台",
+          options: [
+            { label: "Klook", value: "klook" },
+            { label: "蝦皮 Shopee", value: "shopee" },
+            { label: "KKday", value: "kkday" },
+            { label: "Amazon", value: "amazon" },
+            { label: "其他", value: "other" },
+          ],
+          defaultValue: "klook",
+        }),
+        url: fields.url({
+          label: "聯盟連結",
+          description: "點擊會導向的 URL（通常是分潤短連結）",
+        }),
+        blurb: fields.text({
+          label: "一句話描述",
+          description: "80 字內，用編輯口氣，不要促銷字。例：我每次日本採買戰利品都塞得下",
+          multiline: true,
+          validation: { length: { max: 80 } },
+        }),
+        image: fields.image({
+          label: "商品圖（可留空，自動抓 og:image）",
+          description:
+            "留空的話，build 時會從連結自動抓 og:image。想用更漂亮的素材再手動上傳。",
+          directory: "public/images/promos",
+          publicPath: "/images/promos/",
+        }),
+        emoji: fields.text({
+          label: "Emoji（沒圖時的 fallback）",
+          description: "例：🧳 🎟️ 📱。留空會用純文字卡。",
+        }),
+        productUrl: fields.url({
+          label: "商品原始網址（可選）",
+          description:
+            "如果「聯盟連結」是短網址/追蹤網址抓不到 og:image，貼一個原始商品頁 URL",
+        }),
+        targetCountry: fields.select({
+          label: "投放國家",
+          description: "控制哪些國家的文章會顯示這張卡",
+          options: [
+            { label: "不限（所有文章）", value: "any" },
+            { label: "日本", value: "japan" },
+            { label: "台灣", value: "taiwan" },
+          ],
+          defaultValue: "any",
+        }),
+        targetTags: fields.array(fields.text({ label: "標籤" }), {
+          label: "投放標籤（可選）",
+          description:
+            "只在文章 tags 包含其中之一時顯示。全空 = 不限制標籤。",
+          itemLabel: (p) => p.value,
+        }),
+        category: fields.select({
+          label: "分類（/travel-gear 分組用）",
+          options: [
+            { label: "🧳 旅行用品 Gear", value: "gear" },
+            { label: "🎟️ 行程 Tour", value: "tour" },
+            { label: "🚆 交通券 Pass", value: "pass" },
+            { label: "📱 eSIM / 網路", value: "esim" },
+            { label: "其他", value: "other" },
+          ],
+          defaultValue: "gear",
+        }),
+        priority: fields.integer({
+          label: "優先度",
+          description: "同規則下數字大的先出現",
+          defaultValue: 0,
+        }),
+        active: fields.checkbox({
+          label: "顯示",
+          description: "取消勾選會整張卡下架（不會出現在任何文章或 hub 頁）",
+          defaultValue: true,
+        }),
+      },
+    }),
+
     affiliates: collection({
       label: "聯盟商品",
       slugField: "title",

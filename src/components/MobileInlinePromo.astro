@@ -1,0 +1,71 @@
+---
+import type { ResolvedPromo } from "../lib/promos";
+import PromoCard from "./PromoCard.astro";
+
+interface Props {
+  promo: ResolvedPromo;
+}
+
+const { promo } = Astro.props;
+---
+
+<!--
+  Server-renders the card into a <template>, then a tiny client script
+  injects it after the 2nd H2 in .prose on viewports where the desktop
+  sidebar is hidden (<lg). Same promo as the desktop sidebar — counted
+  as a single passive affiliate exposure.
+-->
+<template id="mobile-inline-promo-tpl">
+  <aside class="mobile-inline-promo my-10 lg:hidden" aria-label="推薦">
+    <p class="mb-2 text-[11px] tracking-widest text-ink-500 uppercase">
+      相關推薦
+    </p>
+    <PromoCard promo={promo} placement="mobile_inline" />
+    <a
+      href="/travel-gear"
+      class="mt-2 block text-right text-[11px] text-ink-500 underline-offset-4 hover:text-brand-orange hover:underline"
+      data-ga-event="promo_hub_from_inline"
+    >
+      看完整旅行用品清單 →
+    </a>
+  </aside>
+</template>
+
+<script>
+  // Inject the promo card immediately before the 3rd H2 (= after the 2nd
+  // H2's section ends). Falls back to appending at the end of .prose if
+  // fewer than 3 H2s exist.
+  //
+  // Only runs on sub-lg viewports because the card is marked lg:hidden
+  // anyway; the extra viewport check skips DOM work on desktop.
+  (() => {
+    const run = () => {
+      if (window.matchMedia("(min-width: 1024px)").matches) return;
+      const tpl = document.getElementById("mobile-inline-promo-tpl");
+      const prose = document.querySelector("article .prose");
+      if (!tpl || !prose) return;
+      if (prose.querySelector(".mobile-inline-promo")) return;
+
+      const children = Array.from(prose.children);
+      const h2Indexes = children
+        .map((el, i) => (el.tagName === "H2" ? i : -1))
+        .filter((i) => i >= 0);
+
+      if (h2Indexes.length < 2) return; // not enough structure to warrant injection
+
+      const clone = (tpl as HTMLTemplateElement).content.cloneNode(true);
+      const anchor = children[h2Indexes[2]] ?? null;
+      if (anchor) {
+        prose.insertBefore(clone, anchor);
+      } else {
+        prose.appendChild(clone);
+      }
+    };
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", run, { once: true });
+    } else {
+      run();
+    }
+  })();
+</script>

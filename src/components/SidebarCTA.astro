@@ -3,16 +3,24 @@ import { site } from "../data/site";
 import { getStays, getActiveDeals } from "../data/stays";
 import Icons from "./icons/Icons.astro";
 import FanDealBadge from "./FanDealBadge.astro";
+import PromoCard from "./PromoCard.astro";
+import type { ResolvedPromo } from "../lib/promos";
 
 interface Props {
   country?: "japan" | "taiwan";
   city?: string;
   currentArticleSlug?: string;
+  // Optional pre-picked promo — when supplied, the stay slot is skipped
+  // so the sidebar and mobile inline can share the same pick (counts as
+  // one passive exposure, per the 2-active + 1-passive rule).
+  promo?: ResolvedPromo | null;
 }
 
-const { country, city, currentArticleSlug } = Astro.props;
+const { country, city, currentArticleSlug, promo = null } = Astro.props;
 
 const stays = await getStays();
+// Her own stay always wins over an affiliate promo — it's higher-trust
+// editorial, and doesn't count against the affiliate exposure budget.
 const relatedStay = stays.find((s) => {
   if (currentArticleSlug && s.articleUrl.endsWith(`/${currentArticleSlug}`)) {
     return false;
@@ -69,6 +77,17 @@ const activeDealCount = (await getActiveDeals()).length;
         </div>
       </a>
     </section>
+  ) : promo ? (
+    <div class="flex flex-col gap-2" aria-label="推薦商品">
+      <PromoCard promo={promo} placement="sidebar" />
+      <a
+        href="/travel-gear"
+        class="self-end text-[11px] text-ink-500 underline-offset-4 hover:text-brand-orange hover:underline"
+        data-ga-event="promo_hub_from_sidebar"
+      >
+        看完整旅行用品清單 →
+      </a>
+    </div>
   ) : (
     <section
       class="rounded-2xl border border-border-soft bg-brand-brown text-brand-cream p-5"

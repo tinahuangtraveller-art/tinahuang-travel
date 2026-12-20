@@ -1,0 +1,65 @@
+---
+export const prerender = true;
+import Layout from "../../layouts/Layout.astro";
+import PromoCard from "../../components/PromoCard.astro";
+import { getAllActivePromos, categoryLabel } from "../../lib/promos";
+import type { ResolvedPromo } from "../../lib/promos";
+
+const promos = await getAllActivePromos();
+promos.sort((a, b) => b.priority - a.priority);
+
+const groups: Array<{
+  key: ResolvedPromo["category"];
+  emoji: string;
+  label: string;
+  items: ResolvedPromo[];
+}> = (Object.keys(categoryLabel) as ResolvedPromo["category"][]).map((key) => ({
+  key,
+  emoji: categoryLabel[key].emoji,
+  label: categoryLabel[key].label,
+  items: promos.filter((p) => p.category === key),
+}));
+---
+
+<Layout
+  title="旅行用品與行程推薦"
+  description="黃踢那旅行時實際用得上的工具、行程與票券整理。每一項都有真實的使用場景。"
+>
+  <section class="mx-auto max-w-5xl px-4 pt-10 pb-16 md:pt-14">
+    <p class="text-xs tracking-widest text-ink-500 uppercase">Travel Gear</p>
+    <h1 class="mt-2 text-3xl font-bold text-brand-brown md:text-4xl">
+      🧳 旅行用品與行程
+    </h1>
+    <p class="mt-4 max-w-2xl text-sm leading-relaxed text-ink-700">
+      我在台日旅行時實際用得上的東西：行李、交通券、行程、網路。
+      會持續更新 — 不會把用不到的東西放上來。
+    </p>
+
+    {
+      promos.length === 0 && (
+        <p class="mt-16 text-center text-ink-500">清單準備中，很快回來看</p>
+      )
+    }
+
+    {
+      groups
+        .filter((g) => g.items.length > 0)
+        .map((g) => (
+          <section class="mt-12">
+            <h2 class="text-xl font-bold text-brand-brown md:text-2xl">
+              <span aria-hidden="true">{g.emoji}</span> {g.label}
+            </h2>
+            <div class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {g.items.map((p) => (
+                <PromoCard promo={p} placement="hub" />
+              ))}
+            </div>
+          </section>
+        ))
+    }
+
+    <p class="mt-14 text-[11px] leading-relaxed text-ink-500">
+      ✱ 本頁連結多為聯盟連結，不影響你的購買價格。使用這些連結支持創作者繼續分享。
+    </p>
+  </section>
+</Layout>

@@ -99,4 +99,25 @@ const affiliates = defineCollection({
   }),
 });
 
-export const collections = { articles, affiliates };
+const sidebarPromos = defineCollection({
+  loader: glob({
+    pattern: "**/*.yaml",
+    base: "./src/content/sidebar-promos",
+  }),
+  schema: z.object({
+    title: z.string(),
+    platform: z.enum(["klook", "shopee", "kkday", "amazon", "other"]),
+    url: z.string().url(),
+    blurb: z.string().max(80),
+    image: z.string().optional(),
+    emoji: z.string().optional(),
+    productUrl: z.string().url().optional(),
+    targetCountry: z.enum(["japan", "taiwan", "any"]).default("any"),
+    targetTags: z.array(z.string()).default([]),
+    category: z.enum(["gear", "tour", "pass", "esim", "other"]).default("other"),
+    priority: z.number().default(0),
+    active: z.boolean().default(true),
+  }),
+});
+
+export const collections = { articles, affiliates, sidebarPromos };
