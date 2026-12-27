@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /keystatic
+Disallow: /keystatic/
+Disallow: /api/
+
+Sitemap: https://tinahuang-travel.pages.dev/sitemap-index.xml

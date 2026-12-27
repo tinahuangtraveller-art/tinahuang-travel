@@ -13,6 +13,8 @@ interface Props {
   pageContext?: Record<string, string | number | boolean>;
   bookingUrl?: string;
   isDraft?: boolean;
+  ogImage?: string;
+  ogType?: "website" | "article";
 }
 
 const {
@@ -21,9 +23,13 @@ const {
   pageContext,
   bookingUrl,
   isDraft = false,
+  ogImage,
+  ogType = "website",
 } = Astro.props;
 
 const siteTitle = title === site.name ? title : `${title}｜${site.name}`;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
+const ogImageUrl = new URL(ogImage ?? "/logo.png", Astro.site).href;
 
 const allArticles = await getAllArticles();
 const recentArticles = allArticles.slice(0, 5);
@@ -40,12 +46,19 @@ const footerThemes = getThemesWithCounts(allArticles)
     <meta name="generator" content={Astro.generator} />
     <title>{siteTitle}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
 
     <meta property="og:title" content={siteTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="/logo.png" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="zh_TW" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={siteTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
 
     <link
       rel="preload"
