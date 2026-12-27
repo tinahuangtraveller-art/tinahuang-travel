@@ -245,8 +245,7 @@ export default config({
       format: { contentField: "content" },
       entryLayout: "content",
       columns: ["title", "city", "status"],
-      previewUrl:
-        "https://tinahuang-travel.tinahuang-traveller.workers.dev/articles/{slug}",
+      previewUrl: "/articles/{slug}",
       schema: {
         title: fields.slug({
           name: {
