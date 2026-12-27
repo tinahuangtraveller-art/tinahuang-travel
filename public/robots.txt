@@ -4,4 +4,4 @@ Disallow: /keystatic
 Disallow: /keystatic/
 Disallow: /api/
 
-Sitemap: https://tinahuang-travel.pages.dev/sitemap-index.xml
+Sitemap: https://tinahuang-travel.tinahuang-traveller.workers.dev/sitemap-index.xml

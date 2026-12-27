@@ -9,7 +9,7 @@ import sitemap from "@astrojs/sitemap";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://tinahuang-travel.pages.dev",
+  site: "https://tinahuang-travel.tinahuang-traveller.workers.dev",
   output: "server",
   adapter: cloudflare({ imageService: "passthrough" }),
   integrations: [

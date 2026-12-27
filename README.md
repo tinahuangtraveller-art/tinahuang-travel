@@ -2,7 +2,7 @@
 
 > 日本、台灣真實旅行體驗、自由行攻略與旅宿分享
 
-Live: <https://tinahuang-travel.pages.dev>（部署中）
+Live: <https://tinahuang-travel.tinahuang-traveller.workers.dev>
 
 ## Tech stack
 
