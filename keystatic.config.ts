@@ -19,6 +19,27 @@ export default config({
     brand: { name: "黃踢那後台" },
   },
   singletons: {
+    homepage: singleton({
+      label: "首頁開頭（Hero 文案）",
+      path: "src/data/homepage/",
+      format: { data: "json" },
+      schema: {
+        heroHeadline: fields.text({
+          label: "大標",
+          description:
+            "首頁最上方那句粗體的話。例：每次更新，都可能是你的下一趟旅行。",
+          multiline: true,
+          validation: { length: { min: 1 } },
+        }),
+        heroSubline: fields.text({
+          label: "小標",
+          description:
+            "大標下方的灰字補充，一到兩句話。例：日本、台灣的真實旅行體驗、自由行攻略、住宿心得與行前準備。",
+          multiline: true,
+          validation: { length: { min: 1 } },
+        }),
+      },
+    }),
     author: singleton({
       label: "作者資訊（側欄 / AuthorCard）",
       path: "src/data/author/",
